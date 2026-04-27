@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard Admin Desa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100">
+    <div class="container mx-auto px-4 py-10">
+        <h1 class="text-3xl font-bold mb-6 text-slate-800">Panel Kelola Berita Desa</h1>
+        
+        <div class="bg-white p-6 rounded-xl shadow-md mb-10 border-t-4 border-emerald-500">
+            <h2 class="text-xl font-bold mb-4">Tambah Kabar Baru</h2>
+            <form action="/admin/tambah" method="POST" class="space-y-4">
+                <input type="text" name="judul" placeholder="Judul Berita" class="w-full p-3 border rounded-lg" required>
+                <input type="date" name="tanggal" class="w-full p-3 border rounded-lg" required>
+                <textarea name="isi" placeholder="Isi berita selengkapnya..." class="w-full p-3 border rounded-lg h-32" required></textarea>
+                <button type="submit" class="bg-emerald-600 text-white px-6 py-2 rounded-lg font-bold hover:bg-emerald-700">Publish Berita</button>
+            </form>
+        </div>
+
+               <h2 class="text-xl font-bold mt-10 mb-4 text-slate-800">Daftar Berita Saat Ini</h2>
+<div class="space-y-2">
+    {% for b in berita %}
+    <div class="flex justify-between items-center bg-white p-4 rounded-lg shadow">
+        <span>{{ b.judul }}</span>
+        <a href="/admin/hapus/{{ b.id }}" class="text-red-500 font-bold">Hapus</a>
+    </div>
+    {% endfor %}
+</div>               
+
+        <a href="/" class="text-emerald-600 font-bold">&larr; Balik ke Web Depan</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Situs Resmi {{ desa.nama }}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <nav class="bg-emerald-700 text-white shadow-lg">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold tracking-tight">PEMERINTAH {{ desa.nama | upper }}</h1>
+            <div class="hidden md:flex space-x-6">
+                <a href="#" class="hover:text-emerald-200">Beranda</a>
+                <a href="#" class="hover:text-emerald-200">Profil</a>
+                <a href="#" class="hover:text-emerald-200">Layanan</a>
+                <a href="#" class="hover:text-emerald-200">Berita</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="bg-white border-b">
+        <div class="container mx-auto px-6 py-16 text-center">
+            <h2 class="text-4xl font-extrabold text-gray-900 mb-4">{{ desa.nama }}</h2>
+            <p class="text-xl text-gray-600 italic">"{{ desa.slogan }}"</p>
+            <div class="mt-8">
+             <a href="https://www.google.com/maps/search/Balai+Desa+Makmur+Jaya+Kecamatan+Suka+Maju" 
+   target="_blank" 
+   class="bg-white text-emerald-600 font-bold px-8 py-3 rounded-full hover:bg-emerald-50 transition duration-300 shadow-md">
+   Jelajahi Desa →
+</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="bg-gradient-to-r from-emerald-600 to-teal-700 text-white py-4 shadow-inner">
+    <div class="container mx-auto px-6 flex justify-between items-center">
+        <div id="jam-digital" class="text-xl font-mono font-bold italic">00:00:00</div>
+        <div class="flex items-center gap-4">
+            <span id="lokasi" class="hidden md:inline text-sm opacity-80">📍 Desa Makmur Jaya</span>
+            <div id="weather" class="font-medium bg-white/20 px-4 py-1 rounded-full text-sm">
+                🌤️ Memuat cuaca...
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Update Jam Real-time
+    function updateJam() {
+        const now = new Date();
+        document.getElementById('jam-digital').innerText = now.toLocaleTimeString('id-ID');
+    }
+    setInterval(updateJam, 1000);
+
+    // Simulasi Cuaca (Biar nggak usah daftar API Key dulu Master)
+    const cuacaLokal = ["☀️ Cerah", "⛅ Berawan", "🌦️ Hujan Ringan"];
+    document.getElementById('weather').innerText = cuacaLokal[Math.floor(Math.random() * cuacaLokal.length)] + " | 29°C";
+</script>
+
+    <main class="container mx-auto px-6 py-12">
+        <h3 class="text-2xl font-bold border-l-4 border-emerald-600 pl-4 mb-8">Kabar Terkini</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for b in berita %}
+            <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition">
+                <div class="p-6">
+                    <span class="text-sm text-emerald-600 font-bold uppercase">{{ b.tanggal }}</span>
+                    <h4 class="text-xl font-bold mt-2 mb-3">{{ b.judul }}</h4>
+                    <p class="text-gray-600 mb-4">{{ b.isi }}</p>
+                    <a href="/berita/{{ b.id }}" class="text-emerald-600 font-bold hover:underline">Baca Selengkapnya →</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </main>
+   
+     <section class="bg-white py-12">
+    <div class="container mx-auto px-6">
+        <h3 class="text-2xl font-bold border-l-4 border-emerald-600 pl-4 mb-8">Galeri Desa</h3>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            {% for foto in desa_data.galeri %}
+            <div class="group relative overflow-hidden rounded-lg">
+                <img src="{{ foto.url }}" class="w-full h-48 object-cover transform group-hover:scale-110 transition duration-500">
+                <div class="absolute inset-0 bg-black bg-opacity-40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                    <p class="text-white text-sm font-semibold">{{ foto.ket }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+    <footer class="bg-slate-800 text-gray-400 py-8">
+        <div class="container mx-auto px-6 text-center">
+            <p>&copy; 2026 Pemerintah {{ desa.nama }}. Dikembangkan oleh {{ desa.kecamatan }} IT Team.</p>
+        </div>
+      <section class="bg-emerald-50 py-12">
+    <div class="container mx-auto px-6 max-w-2xl">
+        <h3 class="text-2xl font-bold text-center mb-8 text-emerald-800">Aspirasi Warga</h3>
+        <form action="/aspirasi/kirim" method="POST" class="bg-white p-8 rounded-2xl shadow-lg border-2 border-emerald-100">
+            <div class="mb-4">
+                <label class="block text-sm font-bold text-gray-700 mb-2">Nama Lengkap</label>
+                <input type="text" name="nama" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none" placeholder="Masukkan nama..." required>
+            </div>
+            <div class="mb-4">
+                <label class="block text-sm font-bold text-gray-700 mb-2">Pesan / Saran</label>
+                <textarea name="pesan" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none h-32" placeholder="Tulis aspirasi Mu Di sini" required></textarea>
+            </div>
+            <button type="submit" class="w-full bg-emerald-600 text-white font-bold py-3 rounded-lg hover:bg-emerald-700 transition duration-300">Kirim Aspirasi</button>
+        </form>
+    </div>
+</section>
+    </footer>
+
+</body>
+</html>
+
